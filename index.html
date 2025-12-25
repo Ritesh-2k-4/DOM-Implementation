@@ -72,10 +72,10 @@
      </nav>
     <!-- Boxes -->
     <div class="box-container">
-        <div class="box" onclick="changeColor('red')">Red</div>
-        <div class="box" onclick="changeColor('blue')">Blue</div>
-        <div class="box" onclick="changeColor('green')">Green</div>
-        <div class="box" onclick="changeColor('yellow')">Yellow</div>
+        <div class="box" onclick="changeColor('red',this)">Red</div>
+        <div class="box" onclick="changeColor('blue',this)">Blue</div>
+        <div class="box" onclick="changeColor('green',this)">Green</div>
+        <div class="box" onclick="changeColor('yellow',this)">Yellow</div>
     </div>
 
     <!-- Input Section -->
@@ -86,18 +86,9 @@
 
     <!-- JavaScript -->
     <script>
-        // Function to change box color and greeting text
-        function changeColor(color) {
-            const boxes = document.getElementsByClassName("box");
-
-            for (let box of boxes) {
-                box.style.backgroundColor = "white";
-            }
-
-            event.target.style.backgroundColor = color;
-
-          
-        }
+         // Function to change box color (without resetting others)
+    function changeColor(color, element) {
+        element.style.backgroundColor = color;
 
         // Function to greet user
         function greetUser() {
@@ -114,4 +105,5 @@
 
 </body>
 </html>
+
 
